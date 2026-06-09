@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Memo Board</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">NodeJS Fullstack Week 4</p>
+          <h1>Memo Board</h1>
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </header>
+
+      <section class="toolbar" aria-label="memo tools">
+        <label class="search">
+          <span>검색</span>
+          <input id="search-input" type="search" placeholder="제목으로 검색" />
+        </label>
+        <label class="sort">
+          <span>정렬</span>
+          <select id="sort-select">
+            <option value="DESC">최신순</option>
+            <option value="ASC">오래된순</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="editor">
+        <h2 id="form-title">새 메모</h2>
+        <form id="memo-form">
+          <input name="title" placeholder="제목" required />
+          <textarea name="content" placeholder="내용" rows="5"></textarea>
+          <input name="image_url" placeholder="이미지 URL (선택)" />
+          <label class="checkbox">
+            <input name="pinned" type="checkbox" />
+            <span>상단 고정</span>
+          </label>
+          <div class="form-actions">
+            <button type="submit" id="submit-button">저장</button>
+            <button type="button" id="cancel-edit" hidden>취소</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-section">
+        <h2>메모 목록</h2>
+        <ul id="memo-list" class="memo-list"></ul>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
