@@ -3,7 +3,8 @@ NIXPACKS_NO_CACHE = "1"
 npm_config_build_from_source = "true"
 
 [phases.setup]
-nixPkgs = ["nodejs_22", "python3", "gcc", "gnumake"]
+nixPkgs = ["nodejs_22"]
+aptPkgs = ["build-essential", "python3"]
 
 [phases.install]
 cmds = [
